@@ -7,7 +7,9 @@ Carnet d’entraînement DJ en français pour DDJ-FLX4, Serato et Rekordbox.
 - Séances guidées de 60, 90 ou 120 minutes avec 1 à 4 techniques choisies.
 - Six exercices détaillés : BPM, boucles, EQ, transitions, préécoute et genres.
 - Mise en route, minuteur avec pause, checklist et mix libre.
-- Bilan par exercice : morceaux, note facultative, erreurs et prochain objectif.
+- Bilan par exercice : morceaux, note facultative, erreurs et prochain objectif. Corrections possibles après réécoute sans créer de doublon.
+- Deux exercices suggérés à partir des 8 dernières séances, avec une explication et des choix modifiables.
+- Déroulé détaillé avant le départ et rappel des dernières consignes pendant chaque exercice.
 - Historique, moyennes par technique, difficultés récurrentes et objectifs hebdomadaires.
 - Enregistrements : liens, commentaires horodatés, statut de réécoute et modifications.
 - Sauvegarde locale automatique ; export et restauration JSON avec validation.
@@ -43,4 +45,11 @@ node --check dist/app.js
 node tests/data.test.cjs
 ```
 
-Parcours navigateur vérifiés : création d’une séance, minuteur, bilan conservé après rechargement, progression entre étapes, fin de séance et priorités, ajout d’un set et persistance de ses notes. Les données de ces essais restent sur l’origine de prévisualisation, séparée du site publié.
+Parcours navigateur vérifiés : création d’une séance, minuteur, bilan conservé après rechargement, progression entre étapes, fin de séance et priorités, ajout d’un set et persistance de ses notes. Également vérifiés en version 1.1 : correction d’un bilan, recalcul des suggestions, répartition dynamique des minutes et rappel d’une consigne. Les données de ces essais restent sur l’origine de prévisualisation, séparée du site publié.
+
+
+## Évolution 1.1
+
+Les suggestions utilisent les erreurs déclarées (pondérées par récence), les trois dernières notes disponibles par technique dans les huit dernières séances et la dernière consigne « à reprendre ». Sans priorité identifiée, elles privilégient une technique peu ou pas travaillée. Sans historique, elles proposent BPM et EQ. Aucune analyse audio ou inférence depuis un enregistrement externe n’est effectuée.
+
+La correction d’un bilan conserve la date, la durée, les autres exercices, les enregistrements et la séance en cours. Les moyennes et les suggestions sont recalculées depuis les données corrigées. Le format de sauvegarde et la clé locale restent en version 1 : les exports précédents sont compatibles, sans migration destructive.
